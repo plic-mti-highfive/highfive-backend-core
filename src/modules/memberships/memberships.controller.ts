@@ -22,7 +22,11 @@ import {
   type Membership,
 } from '../../contracts/index.js';
 import type { UserEntity } from '../../entities/index.js';
-import { MembershipsService, type TeamMember } from './memberships.service.js';
+import {
+  MembershipsService,
+  type JoinRequestWithUser,
+  type TeamMember,
+} from './memberships.service.js';
 
 const roleBodySchema = z.object({ role: membershipRoleSchema });
 
@@ -82,7 +86,7 @@ export class MembershipsController {
   listJoinRequests(
     @Param('slug') slug: string,
     @CurrentUser() user: UserEntity,
-  ): Promise<JoinRequest[]> {
+  ): Promise<JoinRequestWithUser[]> {
     return this.memberships.listJoinRequests(slug, user);
   }
 

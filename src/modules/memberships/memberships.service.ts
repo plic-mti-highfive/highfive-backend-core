@@ -34,6 +34,11 @@ export interface TeamMember extends Membership {
   user: UserSummary;
 }
 
+/** Le contrat ne porte que `userId` ; le profil est joint pour l'affichage. */
+export interface JoinRequestWithUser extends JoinRequest {
+  user: UserSummary;
+}
+
 /** R-I1 : une invitation vaut 30 jours. */
 const INVITATION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -203,7 +208,7 @@ export class MembershipsService {
   async listJoinRequests(
     slug: string,
     actor: UserEntity,
-  ): Promise<JoinRequest[]> {
+  ): Promise<JoinRequestWithUser[]> {
     const project = await this.access.findBySlugOrFail(slug);
     await this.access.assertRole(project, actor, 'co_owner');
 
@@ -211,7 +216,17 @@ export class MembershipsService {
       where: { projectId: project.id },
       order: { createdAt: 'DESC' },
     });
-    return rows.map(toJoinRequest);
+    const users = await this.users.find({
+      where: { id: In(rows.map((row) => row.userId)) },
+    });
+    const byId = new Map(users.map((user) => [user.id, user]));
+
+    return rows
+      .filter((row) => byId.has(row.userId))
+      .map((row) => ({
+        ...toJoinRequest(row),
+        user: toUserSummary(byId.get(row.userId)!),
+      }));
   }
 
   /**
