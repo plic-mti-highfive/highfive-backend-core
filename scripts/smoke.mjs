@@ -384,6 +384,7 @@ check('membre resolu avec son profil', r.body.every((m) => m.user?.username), r.
 
 r = await call('GET', `/projects/${slug}/join-requests`, { token: aliceToken });
 check('liste des demandes (porteur) 200', r.status === 200 && r.body.length >= 1, r.body?.length);
+check('demande resolue avec son profil', r.body.every((d) => d.user?.username), r.body?.[0]);
 
 r = await call('GET', `/projects/${slug}/join-requests`, { token: carolToken });
 check('liste des demandes interdite aux tiers 403', r.status === 403, r.body);

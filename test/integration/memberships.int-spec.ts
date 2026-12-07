@@ -73,6 +73,23 @@ describe('Equipes : candidatures, invitations, roles (integration)', () => {
       expect(await roleOf(project, user)).toBeUndefined();
     });
 
+    it('liste des demandes : chacune porte le profil du demandeur', async () => {
+      const project = await createProject(t, owner, {
+        participation: 'on_request',
+        publish: true,
+      });
+      const user = await registerUser(t);
+      await apply(project, user);
+
+      const response = await t.http
+        .get(`/api/projects/${project.slug}/join-requests`)
+        .set(as(owner));
+      expect(response.status).toBe(200);
+      expect(response.body).toMatchObject([
+        { userId: user.id, user: { id: user.id } },
+      ]);
+    });
+
     it('pas de doublon : une demande en attente ou une appartenance existante donne 409', async () => {
       const project = await createProject(t, owner, {
         participation: 'on_request',

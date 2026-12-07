@@ -738,12 +738,12 @@ paths:
         - $ref: "#/components/parameters/SlugParam"
       responses:
         "200":
-          description: Demandes.
+          description: Demandes avec profil resume.
           content:
             application/json:
               schema:
                 type: array
-                items: { $ref: "#/components/schemas/JoinRequest" }
+                items: { $ref: "#/components/schemas/JoinRequestWithUser" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -2318,6 +2318,15 @@ components:
       description: "Membre affiche dans l'onglet Equipe (`teamMemberSchema`, src/api/memberships.ts) : appartenance + profil resume."
       allOf:
         - { $ref: "#/components/schemas/Membership" }
+        - type: object
+          properties:
+            user: { $ref: "#/components/schemas/UserSummary" }
+          required: [user]
+
+    JoinRequestWithUser:
+      description: "Demande + profil resume du demandeur (`joinRequestWithUserSchema`, src/api/memberships.ts)."
+      allOf:
+        - { $ref: "#/components/schemas/JoinRequest" }
         - type: object
           properties:
             user: { $ref: "#/components/schemas/UserSummary" }
