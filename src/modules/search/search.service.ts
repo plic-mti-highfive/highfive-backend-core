@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { ILike, In, IsNull, Repository } from 'typeorm';
+import { In, IsNull, Raw, Repository } from 'typeorm';
 import type {
   DiscoverFeed,
   DiscoverSection,
@@ -23,6 +23,7 @@ import {
   paginateArray,
   toPage,
 } from '../../common/http/pagination.js';
+import { fold, foldSql } from '../../common/database/fold.js';
 import { toTag, toUserSummary } from '../../common/mappers/index.js';
 import { AiRecommendationsService } from '../../common/ai/ai-recommendations.service.js';
 import { ProjectAccessService } from '../projects/project-access.service.js';
@@ -234,10 +235,10 @@ export class SearchService {
       .andWhere("project.state = 'active'");
 
     if (query.q) {
-      builder.andWhere(
-        '(project.title ILIKE :q OR project.tagline ILIKE :q OR project.description ILIKE :q)',
-        { q: `%${query.q}%` },
-      );
+      const matches = ['title', 'tagline', 'description']
+        .map((column) => `${foldSql(`project.${column}`)} LIKE :q`)
+        .join(' OR ');
+      builder.andWhere(`(${matches})`, { q: `%${fold(query.q)}%` });
     }
     if (query.tags?.length) {
       builder.andWhere(
@@ -271,17 +272,19 @@ export class SearchService {
   }
 
   private async searchUsers(query: SearchQuery) {
+    const pattern = { q: `%${fold(query.q ?? '')}%` };
+    const matches = Raw((column) => `${foldSql(column)} LIKE :q`, pattern);
     const where = query.q
       ? [
           {
             accountStatus: 'active' as const,
             deletedAt: IsNull(),
-            username: ILike(`%${query.q}%`),
+            username: matches,
           },
           {
             accountStatus: 'active' as const,
             deletedAt: IsNull(),
-            displayName: ILike(`%${query.q}%`),
+            displayName: matches,
           },
         ]
       : { accountStatus: 'active' as const, deletedAt: IsNull() };
@@ -302,9 +305,7 @@ export class SearchService {
   private async searchTags(query: SearchQuery) {
     const all = await this.tagsService.listActive();
     const filtered = query.q
-      ? all.filter((tag) =>
-          tag.label.toLowerCase().includes(query.q!.toLowerCase()),
-        )
+      ? all.filter((tag) => fold(tag.label).includes(fold(query.q!)))
       : all;
 
     // La liste des themes est fermee et tient en memoire : la paginer en base
