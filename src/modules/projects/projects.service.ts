@@ -22,6 +22,7 @@ import {
   WallEntity,
 } from '../../entities/index.js';
 import { ApiError } from '../../common/errors/api-error.js';
+import { fold, foldSql } from '../../common/database/fold.js';
 import {
   clampLimit,
   decodeCursor,
@@ -90,9 +91,10 @@ export class ProjectsService {
       .andWhere('project.state = :state', { state: 'active' });
 
     if (params.q) {
-      query.andWhere('(project.title ILIKE :q OR project.tagline ILIKE :q)', {
-        q: `%${params.q}%`,
-      });
+      query.andWhere(
+        `(${foldSql('project.title')} LIKE :q OR ${foldSql('project.tagline')} LIKE :q)`,
+        { q: `%${fold(params.q)}%` },
+      );
     }
 
     if (params.tags?.length) {
