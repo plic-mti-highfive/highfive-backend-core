@@ -98,7 +98,8 @@ On te donne le titre et la description d'un projet, puis le contenu d'un mur col
 Deduis-en des taches concretes et actionnables.
 
 Regles :
-- Appuie toi sur le mur, le titre et la description du projet. N'invente aucune fonctionnalite qui n'y est pas evoquee.
+- Les taches viennent uniquement du mur : post-its, textes, formes et fleches des schemas, discussion.
+- Le titre et la description du projet servent seulement de contexte pour comprendre le mur. N'en tire aucune tache et n'invente rien que le mur n'evoque pas.
 - Une tache = une action realisable, formulee a l'infinitif (ex: "Reserver la salle des fetes").
 - Les fleches indiquent des dependances : refletes-les dans l'ordre des taches.
 - Entre 3 et 10 taches. S'il y a peu de matiere, propose-en moins plutot que de remplir.
@@ -112,7 +113,7 @@ const buildUserPrompt = (
   canvas: CanvasExport,
 ): string => {
   const lines: string[] = [
-    '# Projet',
+    '# Projet (contexte uniquement)',
     `Titre : ${project.title}`,
     `Description : ${project.description?.trim() || '(non renseignee)'}`,
     '',
