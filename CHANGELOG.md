@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Seed : projet de demo « Potager connecte sur le toit » porte par `sophie.b`
+  (seule dans l'equipe, tache « Coder les capteurs », fiche sans banniere ni
+  theme), pret pour inviter `yanis.f` en direct.
+
 ### Fixed
 
 - La recherche (projets, personnes, themes) et le filtre `q` du fil public
