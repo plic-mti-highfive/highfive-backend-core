@@ -1066,7 +1066,6 @@ if (withAi) {
   );
   console.log(`  embeddings : ${rows.map((r) => `${r.type}/${r.purpose} ${r.n}`).join(', ') || 'aucun'}`);
 }
-await db?.end();
 
 // ---------------------------------------------------------------------------
 // Messagerie : alignee sur src/mocks/data/conversations.ts du front, avec les
@@ -1137,6 +1136,79 @@ if (!canal) {
   });
   console.log(`  canal ${fresqueSlug}`);
 }
+
+// ---------------------------------------------------------------------------
+// Demo « potager connecte » : Sophie, seule dans son equipe, cherche quelqu un
+// pour coder les capteurs ; la demo invite Yanis par-dessus. Cree a part du
+// monde simule (qui reste identique), et volontairement laisse vierge la ou la
+// demo ecrit : ni banniere ni theme, pas d invitation, pas d annonce, aucune
+// tache assignee, Mur vide (seed-walls.mjs de l infra l ignore).
+// « On recherche » est place sous la description pour que la demo le remonte.
+//
+// Retrouve par son titre chez Sophie : relancer ne change rien. Pour rejouer la
+// demo, Sophie supprime le projet puis on relance le seed.
+// ---------------------------------------------------------------------------
+
+const DEMO_TITLE = 'Potager connecté sur le toit';
+const sophie = sessions.get('sophie.b');
+
+if (!(await call('GET', '/me/projects', { token: sophie })).some((p) => p.title === DEMO_TITLE)) {
+  const demo = await call('POST', '/projects', {
+    token: sophie,
+    body: {
+      title: DEMO_TITLE,
+      tagline: 'Des légumes sur le toit, arrosés au bon moment',
+      description:
+        "Quelques bacs sur le toit-terrasse de l'immeuble, et des capteurs d'humidité pour savoir quand arroser. Le jardinage, je m'en charge ; il me manque quelqu'un pour coder les capteurs et l'arrosage.",
+      tags: ['jardinage', 'code', 'environnement'],
+      needs: [{ label: "Coder les capteurs d'arrosage", tagId: 'code' }],
+      visibility: 'public',
+      participation: 'open',
+    },
+  });
+  const { slug, id } = demo;
+  await call('POST', `/projects/${slug}/transition`, { token: sophie, body: { transition: 'publish' } });
+  await call('PATCH', `/projects/${slug}/customization`, {
+    token: sophie,
+    body: { sections: section(['pinned', 'about', 'needs', 'gallery', 'comments']), gallery: [] },
+  });
+
+  const [todo, , done] = (await call('GET', `/projects/${slug}/columns`, { token: sophie })).sort(
+    (a, b) => a.order - b.order,
+  );
+  for (const task of [
+    { columnId: done.id, title: "Obtenir l'accord pour le toit", details: 'Le syndic a dit oui pour le toit-terrasse.' },
+    { columnId: done.id, title: "Vérifier l'accès à l'eau", details: 'Un robinet est disponible près de la sortie sur le toit.' },
+    { columnId: todo.id, title: 'Coder les capteurs', details: "Lire l'humidité de la terre et déclencher l'arrosage." },
+  ]) {
+    await call('POST', '/tasks', { token: sophie, body: task });
+  }
+
+  // Les curieux que l annonce de fin de demo previendra. Yanis n en fait pas
+  // partie : pour Sophie, c est encore un inconnu.
+  const curious = world.people
+    .filter((p) => !['sophie.b', 'yanis.f'].includes(p.username) && p.interests.includes('jardinage'))
+    .slice(0, 8);
+  for (const person of curious) {
+    await call('POST', `/projects/${slug}/highfive`, { token: sessions.get(person.username) });
+  }
+  await call('POST', `/projects/${slug}/comments`, {
+    token: sessions.get(curious[0].username),
+    body: { body: 'Super idée, je suis ça de près !' },
+  });
+
+  if (db) {
+    const createdAt = new Date(NOW - 12 * DAY);
+    await db.query('UPDATE projects SET created_at = $2 WHERE id = $1', [id, createdAt]);
+    await db.query('UPDATE memberships SET joined_at = $2 WHERE project_id = $1', [id, createdAt]);
+    // Cloches vides : les notifications de la demo ressortent seules.
+    await db.query('UPDATE notifications SET read = true WHERE recipient_id = ANY($1::uuid[])', [
+      [userIds.get('sophie.b'), userIds.get('yanis.f')],
+    ]);
+  }
+  console.log(`  projet de demo ${slug} (porteur sophie.b, ${curious.length} highfives)`);
+}
+await db?.end();
 
 console.log('\nTermine.');
 console.log(`Compte de demonstration : alex.rivera@example.com / ${PASSWORD}`);
