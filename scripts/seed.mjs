@@ -721,10 +721,10 @@ const PALETTES = {
     theme: { background: '#fff0f5', panel: '#ffffff', text: '#3a1d2b', accent: '#d6246e' },
     sections: section(DEFAULT_ORDER),
     fallback: {
-      banner: { from: [255, 77, 140], to: [255, 208, 226], alt: 'Degrade rose evoquant les couleurs de la fresque' },
+      banner: { from: [255, 77, 140], to: [255, 208, 226], alt: 'Dégradé rose évoquant les couleurs de la fresque' },
       gallery: [
         { from: [255, 208, 226], to: [204, 0, 85], alt: 'Aplat de rose et de rouge, premier jet du mur', caption: 'Premier jet de la palette' },
-        { from: [255, 107, 26], to: [255, 214, 0], alt: "Degrade orange, ambiance de l'atelier du samedi", caption: 'Atelier du samedi' },
+        { from: [255, 107, 26], to: [255, 214, 0], alt: "Dégradé orange, ambiance de l'atelier du samedi", caption: 'Atelier du samedi' },
       ],
     },
   },
@@ -732,7 +732,7 @@ const PALETTES = {
     theme: { background: '#eaf1e8', panel: '#fafdf9', text: '#1d2b20', accent: '#2f7d4f' },
     sections: section(['about', 'pinned', 'needs', 'gallery', 'comments']),
     fallback: {
-      gallery: [{ from: [94, 214, 81], to: [237, 252, 232], alt: 'Degrade vert evoquant les bacs du jardin' }],
+      gallery: [{ from: [94, 214, 81], to: [237, 252, 232], alt: 'Dégradé vert évoquant les bacs du jardin' }],
     },
   },
 };
@@ -831,7 +831,7 @@ for (const project of world.projects) {
   });
   const needs = (project.needs ?? []).map((need) => ({
     title: `Trouver : ${need.label}`.slice(0, 120),
-    details: 'Besoin indique sur la fiche du projet.',
+    details: 'Besoin indiqué sur la fiche du projet.',
     column: finished ? done : todo,
   }));
 
@@ -1075,10 +1075,10 @@ if (withAi) {
 // ---------------------------------------------------------------------------
 
 const DIRECTS = [
-  { from: 'sophie.b', to: 'alex.rivera', message: 'On se voit samedi pour la fresque ?', reply: 'Oui, a samedi 9 h alors.' },
-  { from: 'marc.leroy', to: 'alex.rivera', message: 'Tu as les dimensions du mur ?', reply: 'Trente metres sur quatre, a peu pres.' },
+  { from: 'sophie.b', to: 'alex.rivera', message: 'On se voit samedi pour la fresque ?', reply: 'Oui, à samedi 9 h alors.' },
+  { from: 'marc.leroy', to: 'alex.rivera', message: 'Tu as les dimensions du mur ?', reply: 'Trente mètres sur quatre, à peu près.' },
   // R-MSG7 : sans reponse, elle reste dans les « demandes de message » d'alex.
-  { from: 'yanis.f', to: 'alex.rivera', message: "Salut, je peux filer un coup de main sur la fresque, tu geres l'equipe ?" },
+  { from: 'yanis.f', to: 'alex.rivera', message: "Salut, je peux filer un coup de main sur la fresque, tu gères l'équipe ?" },
 ];
 
 const conversationsOf = (username) =>
@@ -1107,7 +1107,7 @@ const GROUP = {
   creator: 'lea.m',
   title: 'Chorale du mardi',
   members: ['alex.rivera', 'sophie.b'],
-  message: 'On decale a 19 h 30 cette semaine.',
+  message: 'On décale à 19 h 30 cette semaine.',
 };
 if (!(await conversationsOf(GROUP.creator)).some((c) => c.type === 'group' && c.title === GROUP.title)) {
   await call('POST', '/conversations', {
@@ -1132,7 +1132,7 @@ if (!canal) {
 } else if (!canal.lastMessage) {
   await call('POST', `/conversations/${canal.id}/messages`, {
     token: sessions.get('marc.leroy'),
-    body: { body: 'La peinture est commandee, livraison jeudi.' },
+    body: { body: 'La peinture est commandée, livraison jeudi.' },
   });
   console.log(`  canal ${fresqueSlug}`);
 }

@@ -12,11 +12,11 @@
 
 /** Les cinq personnes du front, inchangees. */
 export const CORE_PEOPLE = [
-  { username: 'alex.rivera', displayName: 'Alex Rivera', email: 'alex.rivera@example.com', bio: 'Fresques, murs et peinture qui deborde.', interests: ['dessin', 'quartier'] },
+  { username: 'alex.rivera', displayName: 'Alex Rivera', email: 'alex.rivera@example.com', bio: 'Fresques, murs et peinture qui déborde.', interests: ['dessin', 'quartier'] },
   { username: 'marc.leroy', displayName: 'Marc Leroy', email: 'marc.leroy@example.com', bio: 'Bricoleur du dimanche, soudeur le samedi.', interests: ['bricolage', 'reparation'] },
-  { username: 'sophie.b', displayName: 'Sophie Bernard', email: 'sophie.b@example.com', bio: 'Jardin partage et compost collectif.', interests: ['jardinage', 'environnement'] },
+  { username: 'sophie.b', displayName: 'Sophie Bernard', email: 'sophie.b@example.com', bio: 'Jardin partagé et compost collectif.', interests: ['jardinage', 'environnement'] },
   { username: 'yanis.f', displayName: 'Yanis Fournier', email: 'yanis.f@example.com', bio: 'Je code des petits jeux le soir.', interests: ['code', 'jeu-video'] },
-  { username: 'lea.m', displayName: 'Lea Moreau', email: 'lea.m@example.com', bio: 'Cuisine de quartier, sans chichis.', interests: ['cuisine', 'solidarite'] },
+  { username: 'lea.m', displayName: 'Léa Moreau', email: 'lea.m@example.com', bio: 'Cuisine de quartier, sans chichis.', interests: ['cuisine', 'solidarite'] },
 ];
 
 /**
@@ -52,11 +52,11 @@ export const PORTRAITS_FEMININS = [
  * « Fait » selon l'anciennete du projet, et y ajoute une tache par besoin.
  */
 export const STEPS = [
-  { title: 'Fixer les objectifs et une premiere date', details: 'Ce que l on veut obtenir, pour quand, avec combien de monde.' },
-  { title: 'Rediger l annonce du projet', details: 'Quelques lignes claires pour donner envie de rejoindre l equipe.' },
-  { title: 'Reunir les premiers volontaires', details: 'Un premier groupe de cinq a dix personnes suffit pour demarrer.' },
-  { title: 'Preparer le premier rendez-vous', details: 'Lieu, horaire, materiel et une personne pour accueillir.' },
-  { title: 'Faire le point apres la premiere seance', details: 'Ce qui a marche, ce qui bloque, la suite a donner.' },
+  { title: 'Fixer les objectifs et une première date', details: "Ce que l'on veut obtenir, pour quand, avec combien de monde." },
+  { title: "Rédiger l'annonce du projet", details: "Quelques lignes claires pour donner envie de rejoindre l'équipe." },
+  { title: 'Réunir les premiers volontaires', details: 'Un premier groupe de cinq à dix personnes suffit pour démarrer.' },
+  { title: 'Préparer le premier rendez-vous', details: 'Lieu, horaire, matériel et une personne pour accueillir.' },
+  { title: 'Faire le point après la première séance', details: 'Ce qui a marché, ce qui bloque, la suite à donner.' },
 ];
 
 export const FEMININE_FIRST_NAMES = new Set([
@@ -99,7 +99,7 @@ export const COMMUNITIES = [
 
 /** Bouts de bio par theme : une bio en assemble deux, jamais le meme couple. */
 export const BIO_BITS = {
-  bricolage: ['Toujours une visseuse dans le sac.', "J'ai retape un atelier de A a Z, je peux aider pour le vôtre."],
+  bricolage: ['Toujours une visseuse dans le sac.', "J'ai retapé un atelier de A à Z, je peux aider pour le vôtre."],
   jardinage: ['Mains dans la terre dès que le temps le permet.', 'Je fais pousser des tomates sur un balcon de quatre mètres carrés.'],
   reparation: ['Je refuse de jeter ce qui peut se réparer.', "Technique dans l'âme, je démonte tout ce qui grésille."],
   cuisine: ['Je cuisine pour vingt aussi facilement que pour deux.', 'Fan de recettes de grand-mère et de marchés du dimanche.'],
@@ -146,29 +146,29 @@ export const PROJECTS = [
     title: 'Fresque murale collaborative',
     photos: [{ id: '94cfd8ac-6174-4270-920f-14c4afc9827f', alt: 'Fresque murale colorée le long d\'une passerelle' }, { id: 'ee3d4b1e-d75d-4f54-be8d-120ec9a85508', alt: 'Grenouille peinte sur un mur couvert de graffitis' }],
     tagline: 'Repeindre le mur du gymnase avec le quartier',
-    description: "Un mur gris de trente metres, un quartier qui passe devant tous les jours. On veut le couvrir de couleurs, ensemble, un samedi par mois.",
+    description: "Un mur gris de trente mètres, un quartier qui passe devant tous les jours. On veut le couvrir de couleurs, ensemble, un samedi par mois.",
     tags: ['dessin', 'quartier'],
-    needs: [{ label: 'Peintres amateurs' }, { label: 'Pret d un echafaudage' }],
+    needs: [{ label: 'Peintres amateurs' }, { label: "Prêt d'un échafaudage" }],
     ageDays: 95, hype: 2.2,
   },
   {
     owner: 'sophie.b',
-    title: 'Jardin partage des Lilas',
+    title: 'Jardin partagé des Lilas',
     photos: [{ id: '1e02dbc9-7aa3-42a9-a73c-9e19e918b379', alt: 'Bacs de potager surélevés' }, { id: 'fbdb84a1-4d23-40f2-b602-a43510599075', alt: 'Rang de légumes en pleine croissance' }, { id: '3d82f39b-d945-49c1-a76a-a7d0f281468c', alt: 'Potager fleuri dans un parc' }],
     tagline: 'Transformer la friche en potager de quartier',
-    description: "Deux cents metres carres de friche derriere l ecole. On defriche, on plante, on partage la recolte.",
+    description: "Deux cents mètres carrés de friche derrière l'école. On défriche, on plante, on partage la récolte.",
     tags: ['jardinage', 'environnement'],
     needs: [{ label: 'Outils de jardinage' }],
     ageDays: 88, hype: 1.8, buzz: true,
   },
   {
     owner: 'marc.leroy',
-    title: 'Repair cafe mensuel',
+    title: 'Repair café mensuel',
     photos: [{ id: 'b3f3d399-4896-4df0-8f41-8523b610074c', alt: 'Bénévoles réparant des appareils sur une grande table' }, { id: 'b130e68e-494f-42cc-9e02-9055a7d45eeb', alt: 'Réparation d\'un batteur électrique' }],
-    tagline: 'Reparer ensemble plutot que jeter',
-    description: "Un samedi par mois, on ouvre l atelier : grille-pain, velos, lampes. On repare, et surtout on montre comment faire.",
+    tagline: 'Réparer ensemble plutôt que jeter',
+    description: "Un samedi par mois, on ouvre l'atelier : grille-pain, vélos, lampes. On répare, et surtout on montre comment faire.",
     tags: ['reparation', 'solidarite'],
-    needs: [{ label: 'Electronicien bienveillant' }],
+    needs: [{ label: 'Électronicien bienveillant' }],
     ageDays: 102, hype: 1.6,
   },
   {
@@ -176,18 +176,18 @@ export const PROJECTS = [
     title: 'Distribution de soupe',
     photos: [{ id: '596cb918-e726-4098-b5f2-b964df061aaf', alt: 'Bol de soupe de potiron' }],
     tagline: 'Une soupe chaude devant la gare, tous les jeudis',
-    description: "On cuisine l apres-midi, on distribue le soir. Il faut des bras, des marmites et de la bonne humeur.",
+    description: "On cuisine l'après-midi, on distribue le soir. Il faut des bras, des marmites et de la bonne humeur.",
     tags: ['cuisine', 'solidarite'],
-    needs: [{ label: 'Conducteur avec un vehicule' }],
+    needs: [{ label: 'Conducteur avec un véhicule' }],
     ageDays: 70, hype: 1.4,
   },
   {
     owner: 'yanis.f',
     title: 'Petit jeu du quartier',
-    tagline: 'Un jeu video qui se passe dans nos rues',
-    description: "Une carte du quartier, des personnages inspires des gens d ici. Encore au stade des idees.",
+    tagline: 'Un jeu vidéo qui se passe dans nos rues',
+    description: "Une carte du quartier, des personnages inspirés des gens d'ici. Encore au stade des idées.",
     tags: ['jeu-video', 'code'],
-    needs: [{ label: 'Quelqu un qui dessine' }],
+    needs: [{ label: "Quelqu'un qui dessine" }],
     state: 'draft',
   },
 
